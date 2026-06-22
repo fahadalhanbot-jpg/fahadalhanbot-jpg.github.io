@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fahad Al Hanbot — Software · Data · Automation</title>
+<meta name="description" content="Fahad Mohammad Al Hanbot — Information Systems graduate who builds across the stack: web apps, data pipelines, cloud, and AI-driven automation." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1220;
+    --bg-2:#0E1626;
+    --surface:#121C30;
+    --surface-2:#16233B;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.16);
+    --text:#E9EEF6;
+    --muted:#8C9AB2;
+    --teal:#34D8C4;
+    --teal-dim:rgba(52,216,196,.14);
+    --gold:#E6B450;
+    --gold-dim:rgba(230,180,80,.14);
+    --maxw:1120px;
+    --display:'Space Grotesk',sans-serif;
+    --body:'Inter',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(900px 500px at 78% -5%, rgba(52,216,196,.10), transparent 60%),
+      radial-gradient(700px 500px at 8% 8%, rgba(230,180,80,.06), transparent 60%);
+    pointer-events:none;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--teal);display:inline-flex;align-items:center;gap:9px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--teal);opacity:.6}
+  .section{padding:104px 0;position:relative}
+  .section-head{margin-bottom:48px;max-width:640px}
+  h2.title{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin-top:14px;line-height:1.1}
+
+  /* ---------- NAV ---------- */
+  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+    background:rgba(11,18,32,.72);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 14px var(--teal)}
+  .nav-links{display:flex;align-items:center;gap:28px}
+  .nav-links a{font-size:14px;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{font-family:var(--mono);font-size:13px;color:var(--bg)!important;background:var(--teal);
+    padding:9px 16px;border-radius:8px;font-weight:600;transition:transform .2s,box-shadow .2s}
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(52,216,196,.28)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line-strong);color:var(--text);
+    border-radius:8px;padding:8px 11px;font-size:18px;cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:72px 0 56px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,6vw,62px);
+    line-height:1.02;letter-spacing:-.03em;margin:20px 0 18px}
+  .hero h1 .accent{color:var(--teal)}
+  .hero .lede{font-size:clamp(16px,2vw,18px);color:var(--muted);max-width:50ch;margin-bottom:30px}
+  .hero .lede b{color:var(--text);font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;
+    font-weight:600;padding:13px 20px;border-radius:10px;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;cursor:pointer}
+  .btn-primary{background:var(--teal);color:var(--bg)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(52,216,196,.3)}
+  .btn-ghost{border:1px solid var(--line-strong);color:var(--text);background:transparent}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
+  .btn svg{width:16px;height:16px}
+
+  /* portrait */
+  .portrait-wrap{position:relative;justify-self:center;width:min(330px,80vw)}
+  .portrait-frame{position:relative;border-radius:18px;overflow:hidden;
+    border:1px solid var(--line-strong);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .portrait-frame img{display:block;width:100%;height:auto;filter:saturate(1.02)}
+  .portrait-frame::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 55%,rgba(11,18,32,.55));pointer-events:none}
+  .portrait-tag{position:absolute;left:-14px;bottom:22px;z-index:3;
+    background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;
+    padding:8px 13px;font-family:var(--mono);font-size:12px;display:flex;align-items:center;gap:8px;
+    box-shadow:0 14px 30px rgba(0,0,0,.4)}
+  .portrait-tag .pulse{width:8px;height:8px;border-radius:50%;background:var(--teal);
+    box-shadow:0 0 0 0 rgba(52,216,196,.6);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,216,196,.55)}70%{box-shadow:0 0 0 11px rgba(52,216,196,0)}100%{box-shadow:0 0 0 0 rgba(52,216,196,0)}}
+  .ring{position:absolute;inset:-26px;z-index:-1;border:1px dashed rgba(52,216,196,.25);border-radius:26px}
+  .ring2{position:absolute;inset:-12px;z-index:-1;border:1px solid var(--gold-dim);border-radius:22px}
+
+  /* ---------- IMPACT STRIP ---------- */
+  .impact{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
+  .impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+  .stat{background:var(--bg-2);padding:30px 26px}
+  .stat .num{font-family:var(--display);font-weight:600;font-size:30px;letter-spacing:-.02em}
+  .stat .num .u{color:var(--teal);font-size:20px}
+  .stat .lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+  /* ---------- FEATURED ---------- */
+  .featured-card{background:linear-gradient(160deg,var(--surface),var(--bg-2));
+    border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    display:grid;grid-template-columns:1fr 1.05fr}
+  .featured-info{padding:42px}
+  .featured-info .pill{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--gold);border:1px solid var(--gold-dim);background:var(--gold-dim);
+    padding:5px 11px;border-radius:999px;display:inline-block;margin-bottom:18px}
+  .featured-info h3{font-family:var(--display);font-weight:600;font-size:26px;letter-spacing:-.01em;margin-bottom:14px}
+  .featured-info p{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .feat-list{list-style:none;margin:18px 0 22px}
+  .feat-list li{position:relative;padding-left:24px;color:var(--text);font-size:14.5px;margin-bottom:9px}
+  .feat-list li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;
+    border-radius:2px;background:var(--teal);transform:rotate(45deg)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .tag{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--surface-2);
+    border:1px solid var(--line);padding:5px 11px;border-radius:7px}
+  .featured-visual{position:relative;background:
+    radial-gradient(500px 300px at 70% 30%,rgba(52,216,196,.08),transparent 70%),var(--bg);
+    display:flex;align-items:center;justify-content:center;padding:30px;border-left:1px solid var(--line)}
+
+  /* pipeline diagram */
+  .pipe{width:100%;max-width:430px}
+  .node-label{font-family:var(--mono);font-size:11px;fill:var(--text)}
+  .node-sub{font-family:var(--mono);font-size:9px;fill:var(--muted)}
+  .node-box{fill:var(--surface);stroke:var(--line-strong);stroke-width:1}
+  .node-box.accent{stroke:rgba(52,216,196,.5)}
+  .node-box.gold{stroke:rgba(230,180,80,.5)}
+  .edge{stroke:rgba(255,255,255,.18);stroke-width:1.5;fill:none}
+  .flow-dot{fill:var(--teal)}
+
+  /* ---------- PROJECTS GRID ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;
+    transition:transform .25s,border-color .25s,box-shadow .25s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 22px 48px rgba(0,0,0,.4)}
+  .card::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;
+    background:linear-gradient(90deg,var(--teal),transparent);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+  .card:hover::before{transform:scaleX(1)}
+  .card .idx{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .card .cat{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-top:14px}
+  .card h3{font-family:var(--display);font-weight:600;font-size:19px;margin:8px 0 10px}
+  .card p{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .card .tags .tag{font-size:11px;padding:4px 9px}
+  .card-link{font-family:var(--mono);font-size:12.5px;color:var(--teal);display:inline-flex;align-items:center;gap:6px;margin-top:6px}
+  .card-link svg{width:13px;height:13px;transition:transform .2s}
+  .card-link:hover svg{transform:translate(2px,-2px)}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .skill-group{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .skill-group h4{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:13px;color:var(--text);background:var(--surface-2);border:1px solid var(--line);padding:7px 13px;border-radius:8px;transition:border-color .2s,color .2s}
+  .chip:hover{border-color:var(--teal);color:var(--teal)}
+
+  /* ---------- ABOUT + CERTS ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start}
+  .about-text p{color:var(--muted);font-size:15.5px;margin-bottom:16px}
+  .about-text p b{color:var(--text);font-weight:600}
+  .certs{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:30px}
+  .certs h4{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+  .cert{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .cert:last-child{border-bottom:none}
+  .cert .name{font-size:14px}
+  .cert .by{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--bg-2);border-top:1px solid var(--line)}
+  .contact-card{text-align:center;max-width:680px;margin:0 auto}
+  .contact-card h2{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;margin:16px 0}
+  .contact-card p{color:var(--muted);margin-bottom:30px}
+  .contact-links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .clink{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;
+    border:1px solid var(--line-strong);padding:12px 18px;border-radius:10px;transition:border-color .2s,color .2s,transform .2s}
+  .clink:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
+  .clink svg{width:16px;height:16px}
+
+  footer{border-top:1px solid var(--line);padding:28px 0}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:880px){
+    .hero{grid-template-columns:1fr;gap:40px}
+    .portrait-wrap{order:-1}
+    .featured-card{grid-template-columns:1fr}
+    .featured-visual{border-left:none;border-top:1px solid var(--line)}
+    .impact-grid{grid-template-columns:repeat(2,1fr)}
+    .grid,.skills-grid{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr;gap:30px}
+    .nav-links{display:none}
+    .menu-btn{display:inline-block}
+    .nav-links.open{display:flex;position:absolute;top:66px;left:0;right:0;flex-direction:column;
+      background:var(--surface);border-bottom:1px solid var(--line);padding:18px 28px;gap:18px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand"><span class="dot"></span>Fahad Al&nbsp;Hanbot</a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="mailto:fahadalhanbot@gmail.com">Get in touch</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="eyebrow">Software · Data · Automation</span>
+      <h1>I build <span class="accent">software, data flows</span> &amp; automations — end to end.</h1>
+      <p class="lede">Information Systems graduate from <b>King Khalid University</b>. I work across the stack — <b>web apps, data pipelines, cloud</b>, and AI-driven automation — turning manual processes into reliable systems that scale.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          View my work
+        </a>
+        <a class="btn btn-ghost" href="Fahad-Al-Hanbot-CV.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+          Download CV
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/fahadalhanbot-jpg" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0112 6.84c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.02 10.02 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg>
+          GitHub
+        </a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/fahad-alqahtani-108650397" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zm7.5 0H12v2.2h.07c.63-1.2 2.17-2.46 4.46-2.46 4.77 0 5.65 3.14 5.65 7.23V24h-5v-7.6c0-1.81-.03-4.14-2.52-4.14-2.52 0-2.91 1.97-2.91 4v7.74h-5V8z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+
+    <div class="portrait-wrap">
+      <div class="ring"></div><div class="ring2"></div>
+      <div class="portrait-frame">
+        <img src="fahad-portrait.jpg" alt="Fahad Mohammad Al Hanbot" />
+      </div>
+      <div class="portrait-tag"><span class="pulse"></span>Riyadh, Saudi Arabia</div>
+    </div>
+  </section>
+</main>
+
+<!-- IMPACT -->
+<section class="impact">
+  <div class="wrap">
+    <div class="impact-grid">
+      <div class="stat"><div class="num">120K<span class="u">+ SAR</span></div><div class="lab">Revenue generated</div></div>
+      <div class="stat"><div class="num">43<span class="u">%</span></div><div class="lab">Profit growth</div></div>
+      <div class="stat"><div class="num">2</div><div class="lab">Live n8n pipelines</div></div>
+      <div class="stat"><div class="num">6<span class="u">+</span></div><div class="lab">Projects shipped</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Featured project</span>
+      <h2 class="title">Crypto Market Data Pipeline</h2>
+    </div>
+
+    <div class="featured-card reveal">
+      <div class="featured-info">
+        <span class="pill">n8n · Live automation</span>
+        <h3>Real-time crypto alerts, fully automated</h3>
+        <p>A self-running data pipeline that polls the CoinGecko API on a schedule, tracks significant price movements, logs everything to Google Sheets, and emails an alert the moment a coin crosses a defined threshold — no manual checks needed.</p>
+        <ul class="feat-list">
+          <li>Scheduled ingestion from the CoinGecko market API</li>
+          <li>Threshold logic that flags significant % moves</li>
+          <li>Historical logging to Google Sheets for analysis</li>
+          <li>Instant Gmail alerts on price triggers</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">n8n</span><span class="tag">CoinGecko API</span><span class="tag">Google Sheets</span><span class="tag">Gmail API</span><span class="tag">JavaScript</span>
+        </div>
+        <a class="card-link" href="https://github.com/fahadalhanbot-jpg/crypto-market-data-pipeline" target="_blank" rel="noopener">
+          View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+        </a>
+      </div>
+
+      <div class="featured-visual">
+        <svg class="pipe" viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg" aria-label="Pipeline diagram">
+          <!-- edges -->
+          <path class="edge" id="e1" d="M120 56 V92"/>
+          <path class="edge" id="e2" d="M120 128 V164"/>
+          <path class="edge" id="e3" d="M120 200 V236"/>
+          <path class="edge" d="M120 236 C120 236 60 244 60 268"/>
+          <path class="edge" d="M120 236 C120 236 180 244 180 268"/>
+
+          <!-- nodes -->
+          <g>
+            <rect class="node-box accent" x="60" y="24" width="120" height="32" rx="8"/>
+            <text class="node-label" x="120" y="40" text-anchor="middle">CoinGecko API</text>
+            <text class="node-sub" x="120" y="51" text-anchor="middle">market data</text>
+          </g>
+          <g>
+            <rect class="node-box" x="60" y="96" width="120" height="32" rx="8"/>
+            <text class="node-label" x="120" y="112" text-anchor="middle">n8n Schedule</text>
+            <text class="node-sub" x="120" y="123" text-anchor="middle">every interval</text>
+          </g>
+          <g>
+            <rect class="node-box accent" x="60" y="168" width="120" height="32" rx="8"/>
+            <text class="node-label" x="120" y="184" text-anchor="middle">Price Logic</text>
+            <text class="node-sub" x="120" y="195" text-anchor="middle">Δ &gt; threshold ?</text>
+          </g>
+          <g>
+            <rect class="node-box" x="14" y="272" width="92" height="34" rx="8"/>
+            <text class="node-label" x="60" y="289" text-anchor="middle">Sheets</text>
+            <text class="node-sub" x="60" y="300" text-anchor="middle">log row</text>
+          </g>
+          <g>
+            <rect class="node-box gold" x="134" y="272" width="92" height="34" rx="8"/>
+            <text class="node-label" x="180" y="289" text-anchor="middle">Gmail</text>
+            <text class="node-sub" x="180" y="300" text-anchor="middle">alert</text>
+          </g>
+
+          <!-- flowing dots -->
+          <circle class="flow-dot" r="3"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#e1"/></animateMotion></circle>
+          <circle class="flow-dot" r="3"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#e2"/></animateMotion></circle>
+          <circle class="flow-dot" r="3"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#e3"/></animateMotion></circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OTHER PROJECTS -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">More work</span>
+      <h2 class="title">Selected projects</h2>
+    </div>
+    <div class="grid">
+
+      <article class="card reveal">
+        <div class="idx">01</div>
+        <div class="cat">Automation · AI</div>
+        <h3>AI-Powered Job Tracker</h3>
+        <p>An n8n workflow that pulls listings from RemoteOK, scores each role against a candidate profile using Claude, and logs the best matches to Google Sheets with email alerts.</p>
+        <div class="tags"><span class="tag">n8n</span><span class="tag">Claude API</span><span class="tag">RemoteOK</span><span class="tag">Google Sheets</span></div>
+        <a class="card-link" href="https://github.com/fahadalhanbot-jpg" target="_blank" rel="noopener">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </article>
+
+      <article class="card reveal">
+        <div class="idx">02</div>
+        <div class="cat">Web App · React</div>
+        <h3>CV Blast</h3>
+        <p>A React web application concept for bulk-distributing tailored CVs to companies — built to streamline outreach for job seekers across the Saudi market.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Automation</span></div>
+        <a class="card-link" href="https://github.com/fahadalhanbot-jpg" target="_blank" rel="noopener">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </article>
+
+      <article class="card reveal">
+        <div class="idx">03</div>
+        <div class="cat">E-commerce · Growth</div>
+        <h3>Digital Commerce Projects</h3>
+        <p>Built and operated digital commerce stores with data-driven ad strategies and pixel/CAPI tracking — delivering 43% profit growth and 120K+ SAR in revenue.</p>
+        <div class="tags"><span class="tag">Meta &amp; TikTok Ads</span><span class="tag">Analytics</span><span class="tag">CRO</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="idx">04</div>
+        <div class="cat">Full-Stack · Cloud</div>
+        <h3>Company Web Platforms</h3>
+        <p>During my co-op at Malha, I developed and managed three company websites, handled server deployment, and optimized web apps on cloud hosting.</p>
+        <div class="tags"><span class="tag">Full-Stack</span><span class="tag">Cloud Hosting</span><span class="tag">Deployment</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="idx">05</div>
+        <div class="cat">AI · Consulting</div>
+        <h3>Custom AI Agents (PDPL-ready)</h3>
+        <p>A concept for building tailored AI agents for Saudi companies with strong PDPL compliance — documented as a full business and technical proposal.</p>
+        <div class="tags"><span class="tag">AI Agents</span><span class="tag">Prompt Engineering</span><span class="tag">PDPL</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="idx">06</div>
+        <div class="cat">Data · Tooling</div>
+        <h3>Arabic CV & PDF Toolkit</h3>
+        <p>Solved hard RTL formatting and Arabic PDF generation challenges using LibreOffice headless, python-docx and Chrome headless to produce clean, ATS-ready documents.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">python-docx</span><span class="tag">RTL / PDF</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Toolbox</span>
+      <h2 class="title">Skills &amp; technologies</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <h4>Languages &amp; Development</h4>
+        <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Full-Stack Dev</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Data &amp; Cloud</h4>
+        <div class="chips"><span class="chip">Data Analysis</span><span class="chip">Database Management</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Huawei Cloud</span><span class="chip">Tableau</span><span class="chip">Excel</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Automation &amp; AI</h4>
+        <div class="chips"><span class="chip">n8n</span><span class="chip">Workflow Automation</span><span class="chip">Prompt Engineering</span><span class="chip">API Integration</span><span class="chip">AI Tooling</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Practice &amp; Soft Skills</h4>
+        <div class="chips"><span class="chip">Problem Solving</span><span class="chip">Teamwork</span><span class="chip">Arabic (Native)</span><span class="chip">English (Fluent)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT + CERTS -->
+<section class="section" id="about" style="padding-top:0">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="eyebrow">About</span>
+        <h2 class="title" style="margin-bottom:22px">Engineer first, builder always.</h2>
+        <p>I'm <b>Fahad Al Hanbot</b>, an Information Systems graduate (2026) from King Khalid University. I build across <b>software, data, and automation</b> — and I like taking a messy, manual process and turning it into a clean system that just runs.</p>
+        <p>My work spans <b>Python, SQL and APIs</b>, cloud platforms like <b>AWS and Azure</b>, and the <b>React / Node.js</b> stack — tied together with automation tools like <b>n8n</b> and AI-driven workflows. I completed a co-op as a full-stack developer at <b>Malha Company for Business &amp; Innovation</b>.</p>
+        <p>Right now I'm <b>open to roles across software development, data, and automation</b> — anywhere I can build systems that scale.</p>
+      </div>
+      <div class="certs reveal">
+        <h4>Certificates &amp; Training</h4>
+        <div class="cert"><span class="name">Data Analysis</span><span class="by">Cisco</span></div>
+        <div class="cert"><span class="name">Data Analysis with Tableau</span><span class="by">Tuwaiq Academy</span></div>
+        <div class="cert"><span class="name">Cloud Computing</span><span class="by">Huawei</span></div>
+        <div class="cert"><span class="name">Python Programming</span><span class="by">IBM</span></div>
+        <div class="cert"><span class="name">IoT Bootcamp</span><span class="by">KKU</span></div>
+        <div class="cert"><span class="name">Computer Hardware</span><span class="by">Cisco</span></div>
+        <div class="cert"><span class="name">CINP Certificate</span><span class="by">—</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <span class="eyebrow" style="justify-content:center">Let's connect</span>
+      <h2>Have a role or project in mind?</h2>
+      <p>I'm open to opportunities across software, data, and automation. The fastest way to reach me is email.</p>
+      <div class="contact-links">
+        <a class="clink" href="mailto:fahadalhanbot@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          fahadalhanbot@gmail.com
+        </a>
+        <a class="clink" href="tel:+966538557229">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a14 14 0 006 6l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2z"/></svg>
+          +966 53 855 7229
+        </a>
+        <a class="clink" href="https://github.com/fahadalhanbot-jpg" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.36 9.36 0 0112 6.84c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.02 10.02 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg>
+          github.com/fahadalhanbot-jpg
+        </a>
+        <a class="clink" href="https://www.linkedin.com/in/fahad-alqahtani-108650397" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zm7.5 0H12v2.2h.07c.63-1.2 2.17-2.46 4.46-2.46 4.77 0 5.65 3.14 5.65 7.23V24h-5v-7.6c0-1.81-.03-4.14-2.52-4.14-2.52 0-2.91 1.97-2.91 4v7.74h-5V8z"/></svg>
+          linkedin.com/in/fahad-alqahtani
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© 2026 Fahad Al Hanbot</span>
+    <span>Built &amp; deployed on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  const mb = document.getElementById('menuBtn');
+  const nl = document.getElementById('navlinks');
+  mb.addEventListener('click', () => nl.classList.toggle('open'));
+  nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nl.classList.remove('open')));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
